@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Biology Test 12 Trực Tuyến – Hệ Thống Trắc Nghiệm Sinh Học 12</title>
+  <title>Biology Test 12 Trực Tuyến – Hệ Thống Trắc Nghiệm Sinh Học</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -29,7 +29,7 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">Biology Test 12 Trực Tuyến</h1>
-          <p class="text-xs text-slate-500 truncate">Sinh học 12 KNTT • 28 Bài học &amp; 9 Chủ đề ôn tập HK1–HK2</p>
+          <p class="text-xs text-slate-500 truncate">Sinh học • 28 Bài học &amp; 9 Chủ đề ôn tập HK1–HK2</p>
         </div>
       </div>
 
@@ -61,6 +61,18 @@
 
   <!-- Main Content: Learning & Testing View -->
   <main id="view-learn" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-5 pb-24 lg:pb-8">
+    <!-- Assigned Tasks Banner for Student -->
+    <div id="student-assigned-banner" class="hidden bg-gradient-to-r from-amber-50 to-emerald-50 border border-amber-200 rounded-2xl p-4 mb-4 shadow-sm">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0"><i data-lucide="clipboard-list" class="w-4 h-4"></i></span>
+          <h2 class="text-sm font-bold text-slate-900">Bài tập giáo viên đã giao cho bạn</h2>
+        </div>
+        <span id="assigned-count-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">0 bài</span>
+      </div>
+      <div id="student-assigned-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+    </div>
+
     <!-- Category Filter Bar -->
     <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-5 shadow-sm">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -277,32 +289,58 @@
         <button data-admtab="questions" class="adm-tab px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-1.5">
           <i data-lucide="edit-3" class="w-4 h-4"></i> Cập nhật câu hỏi
         </button>
+        <button data-admtab="assignments" class="adm-tab px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-1.5">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i> Giao bài tập
+        </button>
       </div>
     </div>
 
     <!-- Admin Tab 1: User Permissions -->
     <section id="admtab-users" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm h-fit">
-        <h3 class="text-base font-bold text-slate-900 mb-3">Cấp tài khoản học sinh mới</h3>
-        <form id="add-user-form" class="space-y-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Họ và tên học sinh</label>
-            <input id="new-user-name" type="text" required placeholder="VD: Lê Thị Hoa" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Lớp</label>
-            <input id="new-user-class" type="text" required placeholder="VD: 12A1" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Tên đăng nhập</label>
-            <input id="new-user-username" type="text" required placeholder="VD: lehoa12a1" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Mật khẩu</label>
-            <input id="new-user-password" type="text" required value="123456" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-          </div>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">Tạo &amp; Cấp quyền đăng nhập</button>
-        </form>
+      <div class="lg:col-span-4 space-y-5 h-fit">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 mb-3">Cấp tài khoản học sinh mới</h3>
+          <form id="add-user-form" class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Họ và tên học sinh</label>
+              <input id="new-user-name" type="text" required placeholder="VD: Lê Thị Hoa" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Lớp</label>
+              <input id="new-user-class" type="text" required placeholder="VD: 12A1" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Tên đăng nhập</label>
+              <input id="new-user-username" type="text" required placeholder="VD: lehoa12a1" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Mật khẩu</label>
+              <input id="new-user-password" type="text" required value="123456" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">Tạo &amp; Cấp quyền đăng nhập</button>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <i data-lucide="key-round" class="w-4 h-4 text-amber-600"></i> Đổi mật khẩu Admin
+          </h3>
+          <form id="admin-change-pass-form" class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Mật khẩu hiện tại</label>
+              <input id="adm-old-pass" type="password" required placeholder="Nhập mật khẩu hiện tại..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Mật khẩu mới</label>
+              <input id="adm-new-pass" type="password" required placeholder="Nhập mật khẩu mới..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Xác nhận mật khẩu mới</label>
+              <input id="adm-confirm-pass" type="password" required placeholder="Nhập lại mật khẩu mới..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition">Cập nhật mật khẩu</button>
+          </form>
+        </div>
       </div>
 
       <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
@@ -411,6 +449,62 @@
       </div>
 
       <div id="adm-questions-list" class="space-y-3"></div>
+    </section>
+
+    <!-- Admin Tab 4: Assign Homework / Tests -->
+    <section id="admtab-assignments" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm h-fit">
+        <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <i data-lucide="send" class="w-4 h-4 text-emerald-600"></i> Giao bài cho học sinh
+        </h3>
+        <form id="add-assignment-form" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Chọn Bài học / Chủ đề</label>
+            <select id="asg-module-select" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Đối tượng giao bài</label>
+            <select id="asg-target-type" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="all">Tất cả học sinh</option>
+              <option value="student">Từng học sinh cụ thể</option>
+            </select>
+          </div>
+          <div id="asg-student-box" class="hidden">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Chọn học sinh</label>
+            <select id="asg-student-select" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Hạn hoàn thành</label>
+            <input id="asg-due-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Ghi chú / Dặn dò (tuỳ chọn)</label>
+            <input id="asg-note" type="text" placeholder="VD: Ôn kĩ phần II trước khi làm..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">Giao bài ngay</button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-bold text-slate-900">Danh sách bài đã giao</h3>
+          <span id="assignments-count-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">0 bài</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-slate-500 uppercase bg-slate-50">
+              <tr>
+                <th class="px-3 py-2">Bài học / Chủ đề</th>
+                <th class="px-3 py-2">Đối tượng</th>
+                <th class="px-3 py-2">Hạn nộp</th>
+                <th class="px-3 py-2">Tiến độ</th>
+                <th class="px-3 py-2 text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="admin-assignments-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -545,6 +639,7 @@
       users: 'bio12_test_users_v1',
       results: 'bio12_test_results_v1',
       comments: 'bio12_test_comments_v1',
+      assignments: 'bio12_test_assignments_v1',
       session: 'bio12_test_session_v1'
     };
 
@@ -582,6 +677,10 @@
       users: lsGet(STORAGE_KEYS.users, DEFAULT_USERS),
       results: lsGet(STORAGE_KEYS.results, DEFAULT_RESULTS),
       comments: lsGet(STORAGE_KEYS.comments, DEFAULT_COMMENTS),
+      assignments: lsGet(STORAGE_KEYS.assignments, [
+        { id: 'asg_1', moduleId: 'bai_1', targetType: 'all', targetUsername: null, dueDate: '2026-12-20', note: 'Ôn tập kiến thức nền tảng Chương 1', createdAt: '2026-12-14 20:00' },
+        { id: 'asg_2', moduleId: 'hk1_cd1', targetType: 'student', targetUsername: 'nguyenan12a1', dueDate: '2026-12-22', note: 'Làm đủ 3 phần để chuẩn bị thi HK1', createdAt: '2026-12-14 20:10' }
+      ]),
       currentUser: lsGet(STORAGE_KEYS.session, DEFAULT_USERS[1]),
       catFilter: 'all',
       chapFilter: 'all',
@@ -684,6 +783,45 @@
       if (hint) {
         hint.textContent = u ? `Đang bình luận với tên: ${u.name} (${u.className})` : 'Vui lòng đăng nhập để gửi bình luận';
       }
+      renderStudentAssignedBanner();
+    }
+
+    function getAssignedForUser(u) {
+      if (!u || u.role === 'admin') return [];
+      return state.assignments.filter(a => a.targetType === 'all' || a.targetUsername === u.username);
+    }
+
+    function renderStudentAssignedBanner() {
+      const banner = document.getElementById('student-assigned-banner');
+      const listEl = document.getElementById('student-assigned-list');
+      const badge = document.getElementById('assigned-count-badge');
+      if (!banner || !listEl) return;
+      const u = state.currentUser;
+      const myAsg = getAssignedForUser(u);
+      if (!myAsg.length) {
+        banner.classList.add('hidden');
+        return;
+      }
+      banner.classList.remove('hidden');
+      badge.textContent = `${myAsg.length} bài`;
+      listEl.innerHTML = myAsg.map(a => {
+        const m = getModule(a.moduleId);
+        const res = state.results.find(r => r.moduleId === a.moduleId && r.username === u.username);
+        const scopeText = a.targetType === 'all' ? 'Giao cả lớp' : 'Giao riêng cho bạn';
+        return `
+          <div class="bg-white rounded-xl border ${res ? 'border-emerald-200' : 'border-amber-200'} p-3 flex flex-col justify-between gap-2 shadow-xs">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">${scopeText}</span>
+                <span class="text-[11px] font-semibold ${res ? 'text-emerald-700' : 'text-rose-600'}">${res ? `Đã làm (${res.score.toFixed(1)}đ)` : `Hạn: ${a.dueDate}`}</span>
+              </div>
+              <div class="text-xs font-bold text-slate-900 line-clamp-1">${m ? m.title : a.moduleId}</div>
+              ${a.note ? `<div class="text-[11px] text-slate-500 mt-0.5 line-clamp-1">${a.note}</div>` : ''}
+            </div>
+            <button type="button" data-go-mod="${a.moduleId}" class="w-full py-1.5 rounded-lg text-xs font-bold ${res ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100' : 'bg-emerald-600 text-white hover:bg-emerald-700'} transition">${res ? 'Xem / Làm lại' : 'Làm bài ngay'}</button>
+          </div>
+        `;
+      }).join('');
     }
 
     function switchMainView(view) {
@@ -735,10 +873,14 @@
         const avg = modRes.length ? (modRes.reduce((s, r) => s + r.score, 0) / modRes.length).toFixed(1) : '—';
         const catLabel = m.category === 'lesson' ? 'Bài học' : (m.category === 'hk1' ? 'Ôn HK1' : 'Ôn HK2');
         const catColor = m.category === 'lesson' ? 'bg-slate-100 text-slate-700' : (m.category === 'hk1' ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800');
+        const isAssigned = getAssignedForUser(state.currentUser).some(a => a.moduleId === m.id);
         return `
           <button data-mod-id="${m.id}" class="mod-item w-full text-left px-4 py-3 transition ${active ? 'bg-emerald-50/90 border-l-4 border-emerald-600' : 'hover:bg-slate-50'}">
             <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${catColor}">${catLabel}</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${catColor}">${catLabel}</span>
+                ${isAssigned ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">Được giao</span>' : ''}
+              </div>
               <span class="text-[11px] text-slate-500 font-medium">${m.questions.length} câu • TB: <strong class="text-slate-700">${avg}</strong></span>
             </div>
             <div class="text-sm font-semibold ${active ? 'text-emerald-900' : 'text-slate-800'} line-clamp-2">${m.title}</div>
@@ -946,6 +1088,7 @@
         date: dateStr
       });
       lsSet(STORAGE_KEYS.results, state.results);
+      renderStudentAssignedBanner();
       renderModuleList();
       renderQuizQuestions(m);
       showToast(`Đã nộp bài! Điểm của bạn: ${score10.toFixed(1)} / 10`);
@@ -1045,10 +1188,64 @@
       document.getElementById('admtab-users').classList.toggle('hidden', state.admTab !== 'users');
       document.getElementById('admtab-analytics').classList.toggle('hidden', state.admTab !== 'analytics');
       document.getElementById('admtab-questions').classList.toggle('hidden', state.admTab !== 'questions');
+      document.getElementById('admtab-assignments').classList.toggle('hidden', state.admTab !== 'assignments');
 
       if (state.admTab === 'users') renderAdminUsers();
       if (state.admTab === 'analytics') renderAdminAnalytics();
       if (state.admTab === 'questions') renderAdminQuestions();
+      if (state.admTab === 'assignments') renderAdminAssignments();
+    }
+
+    function renderAdminAssignments() {
+      const mSel = document.getElementById('asg-module-select');
+      if (mSel && !mSel.options.length) {
+        mSel.innerHTML = state.bank.map(m => `<option value="${m.id}">${m.title}</option>`).join('');
+      }
+      const sSel = document.getElementById('asg-student-select');
+      const students = state.users.filter(u => u.role !== 'admin');
+      if (sSel) {
+        sSel.innerHTML = students.map(u => `<option value="${u.username}">${u.name} (${u.className})</option>`).join('');
+      }
+      const dueEl = document.getElementById('asg-due-date');
+      if (dueEl && !dueEl.value) {
+        const d = new Date(); d.setDate(d.getDate() + 7);
+        dueEl.value = d.toISOString().slice(0, 10);
+      }
+      document.getElementById('assignments-count-badge').textContent = `${state.assignments.length} bài`;
+      const tbody = document.getElementById('admin-assignments-tbody');
+      if (!state.assignments.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="px-3 py-4 text-center text-slate-500">Chưa giao bài tập nào.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.assignments.map(a => {
+        const m = getModule(a.moduleId);
+        let targetBadge = '<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Tất cả học sinh</span>';
+        let progText = '';
+        if (a.targetType === 'all') {
+          const totalStu = students.length;
+          const doneStu = new Set(state.results.filter(r => r.moduleId === a.moduleId && students.some(st => st.username === r.username)).map(r => r.username)).size;
+          progText = `${doneStu}/${totalStu} HS đã làm`;
+        } else {
+          const stu = state.users.find(u => u.username === a.targetUsername);
+          targetBadge = `<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">${stu ? `${stu.name} (${stu.className})` : a.targetUsername}</span>`;
+          const done = state.results.some(r => r.moduleId === a.moduleId && r.username === a.targetUsername);
+          progText = done ? '<span class="text-emerald-700 font-bold">Đã hoàn thành</span>' : '<span class="text-slate-500">Chưa làm</span>';
+        }
+        return `
+          <tr>
+            <td class="px-3 py-2.5">
+              <div class="font-semibold text-slate-800">${m ? m.title : a.moduleId}</div>
+              ${a.note ? `<div class="text-xs text-slate-500">${a.note}</div>` : ''}
+            </td>
+            <td class="px-3 py-2.5">${targetBadge}</td>
+            <td class="px-3 py-2.5 text-slate-600 whitespace-nowrap">${a.dueDate}</td>
+            <td class="px-3 py-2.5 text-xs whitespace-nowrap">${progText}</td>
+            <td class="px-3 py-2.5 text-right">
+              <button type="button" data-del-asg="${a.id}" class="text-xs font-semibold px-2.5 py-1 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50">Xoá</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function renderAdminUsers() {
@@ -1372,9 +1569,81 @@
       document.getElementById('nav-learn-btn').addEventListener('click', () => switchMainView('learn'));
       document.getElementById('nav-admin-btn').addEventListener('click', () => switchMainView('admin'));
 
+      // Student assigned banner jump
+      document.getElementById('student-assigned-list').addEventListener('click', e => {
+        const btn = e.target.closest('[data-go-mod]');
+        if (btn) {
+          state.modSubtab = 'quiz';
+          selectModule(btn.dataset.goMod);
+        }
+      });
+
+      // Admin assignments events
+      document.getElementById('asg-target-type').addEventListener('change', e => {
+        document.getElementById('asg-student-box').classList.toggle('hidden', e.target.value !== 'student');
+      });
+
+      document.getElementById('add-assignment-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const moduleId = document.getElementById('asg-module-select').value;
+        const targetType = document.getElementById('asg-target-type').value;
+        const targetUsername = targetType === 'student' ? document.getElementById('asg-student-select').value : null;
+        const dueDate = document.getElementById('asg-due-date').value;
+        const note = document.getElementById('asg-note').value.trim();
+        const now = new Date();
+        const createdAt = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        state.assignments.unshift({
+          id: 'asg_' + Date.now(),
+          moduleId, targetType, targetUsername, dueDate, note, createdAt
+        });
+        lsSet(STORAGE_KEYS.assignments, state.assignments);
+        document.getElementById('asg-note').value = '';
+        renderAdminAssignments();
+        renderModuleList();
+        showToast(targetType === 'all' ? 'Đã giao bài cho tất cả học sinh!' : 'Đã giao bài cho học sinh!');
+      });
+
+      document.getElementById('admin-assignments-tbody').addEventListener('click', e => {
+        const del = e.target.closest('[data-del-asg]');
+        if (del) {
+          state.assignments = state.assignments.filter(a => a.id !== del.dataset.delAsg);
+          lsSet(STORAGE_KEYS.assignments, state.assignments);
+          renderAdminAssignments();
+          renderModuleList();
+          showToast('Đã xoá bài giao.');
+        }
+      });
+
       // Admin tabs & controls
       document.querySelectorAll('.adm-tab').forEach(b => {
         b.addEventListener('click', () => { state.admTab = b.dataset.admtab; renderAdmin(); });
+      });
+
+      document.getElementById('admin-change-pass-form').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!state.currentUser || state.currentUser.role !== 'admin') return;
+        const oldP = document.getElementById('adm-old-pass').value;
+        const newP = document.getElementById('adm-new-pass').value.trim();
+        const confP = document.getElementById('adm-confirm-pass').value.trim();
+        const adminAcc = state.users.find(u => u.username === state.currentUser.username);
+        if (!adminAcc || adminAcc.password !== oldP) {
+          showToast('Mật khẩu hiện tại không đúng!', 'error');
+          return;
+        }
+        if (newP.length < 4) {
+          showToast('Mật khẩu mới cần ít nhất 4 kí tự.', 'error');
+          return;
+        }
+        if (newP !== confP) {
+          showToast('Xác nhận mật khẩu mới không khớp!', 'error');
+          return;
+        }
+        adminAcc.password = newP;
+        state.currentUser.password = newP;
+        lsSet(STORAGE_KEYS.users, state.users);
+        lsSet(STORAGE_KEYS.session, state.currentUser);
+        e.target.reset();
+        showToast('Đã đổi mật khẩu Admin thành công!');
       });
 
       document.getElementById('add-user-form').addEventListener('submit', e => {
