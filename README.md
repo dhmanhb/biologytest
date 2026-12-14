@@ -1,5 +1,5 @@
-[index.html](https://github.com/user-attachments/files/36327093/index.html)
-# biologytest<!DOCTYPE html>
+[Uploading index.html…]()
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -12,13 +12,15 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
     .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
     .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="bg-gradient-to-b from-emerald-50/40 via-slate-50 to-slate-50 text-slate-800 min-h-screen flex flex-col overflow-x-hidden">
   <!-- Top Navbar -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
@@ -59,7 +61,7 @@
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
 
   <!-- Main Content: Learning & Testing View -->
-  <main id="view-learn" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
+  <main id="view-learn" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-5 pb-24 lg:pb-8">
     <!-- Category Filter Bar -->
     <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-5 shadow-sm">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -81,14 +83,34 @@
       </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      <!-- Left Sidebar: Module List -->
-      <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
-          <span class="text-sm font-bold text-slate-800">Danh sách Bài &amp; Chủ đề</span>
-          <span id="module-count-badge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">37 mục</span>
+    <!-- Mobile Quick Module Drawer Trigger -->
+    <div class="lg:hidden mb-3">
+      <button id="open-mobile-drawer-btn" type="button" class="w-full px-4 py-3 rounded-2xl bg-white border border-emerald-200 shadow-sm flex items-center justify-between gap-3 active:scale-[0.99] transition">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <i data-lucide="list-tree" class="w-5 h-5"></i>
+          </span>
+          <div class="text-left min-w-0">
+            <div class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wide">Đổi Bài học / Chủ đề</div>
+            <div id="mobile-current-mod-label" class="text-sm font-bold text-slate-900 truncate">Chọn bài học hoặc chủ đề ôn tập</div>
+          </div>
         </div>
-        <div id="module-list" class="max-h-[65vh] overflow-y-auto custom-scroll divide-y divide-slate-100"></div>
+        <span class="text-xs font-bold px-2.5 py-1 rounded-xl bg-emerald-600 text-white shrink-0">Danh sách</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left Sidebar / Mobile Drawer: Module List -->
+      <div id="mobile-drawer-backdrop" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs lg:hidden"></div>
+      <aside id="module-aside" class="hidden lg:block fixed inset-y-0 left-0 z-50 w-[86vw] max-w-sm lg:static lg:w-auto lg:max-w-none lg:col-span-4 bg-white lg:rounded-2xl border-r lg:border border-slate-200 shadow-xl lg:shadow-sm overflow-hidden flex flex-col">
+        <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between bg-emerald-50/60">
+          <span class="text-sm font-bold text-slate-800">Danh sách Bài &amp; Chủ đề</span>
+          <div class="flex items-center gap-2">
+            <span id="module-count-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">37 mục</span>
+            <button id="close-mobile-drawer-btn" type="button" class="lg:hidden p-1.5 rounded-lg bg-white border border-slate-200 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+        <div id="module-list" class="flex-1 lg:max-h-[65vh] overflow-y-auto custom-scroll divide-y divide-slate-100"></div>
       </aside>
 
       <!-- Right Workspace: Selected Module -->
@@ -393,6 +415,17 @@
     </section>
   </main>
 
+  <!-- Mobile Sticky Bottom Quiz Bar -->
+  <div id="mobile-quiz-bar" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-2.5 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] flex items-center justify-between gap-3">
+    <div class="min-w-0">
+      <div class="text-xs font-semibold text-slate-600">Đã làm: <span id="mob-progress-text" class="text-emerald-700 font-bold">0/0</span></div>
+      <div class="text-[11px] text-slate-500 font-mono">⏱ <span id="mob-quiz-timer">00:00</span></div>
+    </div>
+    <button id="mob-submit-quiz-btn" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+      <i data-lucide="send" class="w-4 h-4"></i> Nộp bài
+    </button>
+  </div>
+
   <!-- Modal: Login -->
   <div id="login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
@@ -593,10 +626,14 @@
       if (state.timerHandle) clearInterval(state.timerHandle);
       state.timerSec = 0;
       document.getElementById('quiz-timer').textContent = '00:00';
+      const mobT = document.getElementById('mob-quiz-timer');
+      if (mobT) mobT.textContent = '00:00';
       state.timerHandle = setInterval(() => {
         if (!state.submitted) {
           state.timerSec++;
-          document.getElementById('quiz-timer').textContent = formatTime(state.timerSec);
+          const ft = formatTime(state.timerSec);
+          document.getElementById('quiz-timer').textContent = ft;
+          if (mobT) mobT.textContent = ft;
         }
       }, 1000);
     }
@@ -634,15 +671,18 @@
       const admEl = document.getElementById('view-admin');
       const bLearn = document.getElementById('nav-learn-btn');
       const bAdm = document.getElementById('nav-admin-btn');
+      const mobBar = document.getElementById('mobile-quiz-bar');
       if (view === 'admin' && state.currentUser?.role === 'admin') {
         learnEl.classList.add('hidden');
         admEl.classList.remove('hidden');
+        if (mobBar) mobBar.classList.add('hidden');
         bAdm.className = 'px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5';
         bLearn.className = 'px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 border border-transparent flex items-center gap-1.5';
         renderAdmin();
       } else {
         admEl.classList.add('hidden');
         learnEl.classList.remove('hidden');
+        if (mobBar) mobBar.classList.toggle('hidden', state.modSubtab !== 'quiz');
         bLearn.className = 'px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5';
         bAdm.className = (state.currentUser?.role === 'admin' ? '' : 'hidden ') + 'px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 border border-transparent flex items-center gap-1.5';
       }
@@ -706,6 +746,10 @@
       document.getElementById('mod-category-badge').textContent = catText;
       document.getElementById('mod-chapter-label').textContent = m.chapter;
       document.getElementById('mod-title').textContent = m.title;
+      const mobLbl = document.getElementById('mobile-current-mod-label');
+      if (mobLbl) mobLbl.textContent = m.title;
+      const mobBar = document.getElementById('mobile-quiz-bar');
+      if (mobBar) mobBar.classList.toggle('hidden', state.modSubtab !== 'quiz');
       const p1 = m.questions.filter(q => q.part === 1).length;
       const p2 = m.questions.filter(q => q.part === 2).length;
       const p3 = m.questions.filter(q => q.part === 3).length;
@@ -738,6 +782,8 @@
       const total = m.questions.length;
       const done = m.questions.filter(isQuestionAnswered).length;
       document.getElementById('progress-text').textContent = `${done}/${total}`;
+      const mobProg = document.getElementById('mob-progress-text');
+      if (mobProg) mobProg.textContent = `${done}/${total}`;
       document.getElementById('progress-bar').style.width = total ? `${Math.round((done / total) * 100)}%` : '0%';
     }
 
@@ -780,9 +826,12 @@
             } else if (picked) {
               cls = 'border-emerald-600 bg-emerald-50/70 ring-1 ring-emerald-500';
             }
-            html += `<button type="button" ${state.submitted ? 'disabled' : ''} data-action="pick-p1" data-qid="${q.id}" data-opt="${oi}" class="w-full text-left px-3.5 py-2.5 rounded-xl border text-sm transition flex items-start gap-2.5 ${cls}">
-              <span class="font-bold shrink-0">${letters[oi]}.</span>
-              <span>${opt}</span>
+            const badgeCls = state.submitted
+              ? (oi === q.answer ? 'bg-emerald-600 text-white' : (picked ? 'bg-rose-500 text-white' : 'bg-slate-100 text-slate-700'))
+              : (picked ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700');
+            html += `<button type="button" ${state.submitted ? 'disabled' : ''} data-action="pick-p1" data-qid="${q.id}" data-opt="${oi}" class="w-full text-left px-3.5 py-3 min-h-[48px] rounded-2xl border text-sm sm:text-[15px] transition flex items-start gap-3 active:scale-[0.99] ${cls}">
+              <span class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 ${badgeCls}">${letters[oi]}</span>
+              <span class="leading-relaxed">${opt}</span>
             </button>`;
           });
           html += `</div>`;
@@ -798,9 +847,9 @@
             }
             html += `<div class="p-3 rounded-xl border ${rowBg} flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div class="text-sm text-slate-800"><span class="font-bold">${st.label})</span> ${st.level ? `<span class="text-[11px] font-semibold text-teal-700">[${st.level}]</span>` : ''} ${st.text}</div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" ${state.submitted ? 'disabled' : ''} data-action="pick-p2" data-qid="${q.id}" data-st="${si}" data-val="true" class="px-3 py-1 rounded-lg text-xs font-bold border transition ${uBool === true ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">Đúng</button>
-                <button type="button" ${state.submitted ? 'disabled' : ''} data-action="pick-p2" data-qid="${q.id}" data-st="${si}" data-val="false" class="px-3 py-1 rounded-lg text-xs font-bold border transition ${uBool === false ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">Sai</button>
+              <div class="grid grid-cols-2 sm:flex items-center gap-2 shrink-0 w-full sm:w-auto mt-1 sm:mt-0">
+                <button type="button" ${state.submitted ? 'disabled' : ''} data-action="pick-p2" data-qid="${q.id}" data-st="${si}" data-val="true" class="px-4 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-bold border transition active:scale-95 ${uBool === true ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">Đúng</button>
+                <button type="button" ${state.submitted ? 'disabled' : ''} data-action="pick-p2" data-qid="${q.id}" data-st="${si}" data-val="false" class="px-4 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-bold border transition active:scale-95 ${uBool === false ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">Sai</button>
               </div>
             </div>`;
           });
@@ -813,7 +862,7 @@
           const norm = s => String(s).trim().replace(',', '.');
           const isOk = state.submitted && norm(val) !== '' && Math.abs(parseFloat(norm(val)) - parseFloat(norm(q.answer))) < 1e-6;
           html += `<div class="flex flex-wrap items-center gap-3">
-            <input type="text" ${state.submitted ? 'disabled' : ''} data-action="input-p3" data-qid="${q.id}" value="${val.replace(/"/g, '&quot;')}" placeholder="Nhập đáp án số (VD: 0,25 hoặc 48)" class="px-3.5 py-2 rounded-xl border ${state.submitted ? (isOk ? 'border-emerald-500 bg-emerald-50' : 'border-rose-400 bg-rose-50') : 'border-slate-300'} text-sm w-60 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input type="text" inputmode="decimal" ${state.submitted ? 'disabled' : ''} data-action="input-p3" data-qid="${q.id}" value="${val.replace(/"/g, '&quot;')}" placeholder="Nhập đáp án số (VD: 0,25 hoặc 48)" class="px-4 py-2.5 min-h-[46px] rounded-xl border ${state.submitted ? (isOk ? 'border-emerald-500 bg-emerald-50' : 'border-rose-400 bg-rose-50') : 'border-slate-300'} text-base w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             ${state.submitted ? `<span class="text-xs font-bold ${isOk ? 'text-emerald-700' : 'text-rose-700'}">${isOk ? 'Chính xác!' : `Đáp án đúng: ${q.answer}`}</span>` : ''}
           </div>`;
         }
@@ -1145,9 +1194,27 @@
         renderModuleList();
       });
 
+      function setMobileDrawer(open) {
+        const aside = document.getElementById('module-aside');
+        const backdrop = document.getElementById('mobile-drawer-backdrop');
+        if (open) {
+          aside.classList.remove('hidden');
+          backdrop.classList.remove('hidden');
+        } else {
+          aside.classList.add('hidden');
+          backdrop.classList.add('hidden');
+        }
+      }
+      document.getElementById('open-mobile-drawer-btn').addEventListener('click', () => setMobileDrawer(true));
+      document.getElementById('close-mobile-drawer-btn').addEventListener('click', () => setMobileDrawer(false));
+      document.getElementById('mobile-drawer-backdrop').addEventListener('click', () => setMobileDrawer(false));
+
       document.getElementById('module-list').addEventListener('click', e => {
         const item = e.target.closest('.mod-item');
-        if (item) selectModule(item.dataset.modId);
+        if (item) {
+          selectModule(item.dataset.modId);
+          setMobileDrawer(false);
+        }
       });
 
       document.querySelectorAll('.mod-subtab').forEach(btn => {
@@ -1188,6 +1255,9 @@
       });
 
       // Submit & Retake
+      document.getElementById('mob-submit-quiz-btn').addEventListener('click', () => {
+        document.getElementById('submit-quiz-btn').click();
+      });
       document.getElementById('submit-quiz-btn').addEventListener('click', () => {
         if (state.submitted) { showToast('Bài này đã nộp rồi. Nhấn "Làm lại bài này" để thi lại.'); return; }
         const m = getModule(state.selectedModuleId);
