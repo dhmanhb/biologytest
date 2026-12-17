@@ -830,10 +830,48 @@
     };
 
     const DEFAULT_USERS = [
-      { username: 'admin', password: '123456', name: 'Giáo viên Quản trị', className: 'Tổ Sinh học', role: 'admin', active: true },
-      { username: 'nguyenan12a1', password: '123456', name: 'Nguyễn Văn An', className: '12A1', role: 'student', active: true },
-      { username: 'tranbinh12a2', password: '123456', name: 'Trần Thanh Bình', className: '12A2', role: 'student', active: true },
-      { username: 'phamchau12a1', password: '123456', name: 'Phạm Minh Châu', className: '12A1', role: 'student', active: true }
+      {"username": "admin", "password": "123456", "name": "Giáo viên Quản trị", "className": "Tổ Sinh học", "role": "admin", "active": true},
+      {"username": "nguyenan12a1", "password": "123456", "name": "Nguyễn Văn An", "className": "12A1", "role": "student", "active": true},
+      {"username": "tranbinh12a2", "password": "123456", "name": "Trần Thanh Bình", "className": "12A2", "role": "student", "active": true},
+      {"username": "phamchau12a1", "password": "123456", "name": "Phạm Minh Châu", "className": "12A1", "role": "student", "active": true},
+      {"username": "2406889201", "password": "123456", "name": "Nguyễn Thị Ngọc Hà", "className": "12A8", "dob": "19/08/2009", "role": "student", "active": true},
+      {"username": "2406889441", "password": "123456", "name": "Lê Thanh Hưng", "className": "12A8", "dob": "21/11/2009", "role": "student", "active": true},
+      {"username": "2406889041", "password": "123456", "name": "Nguyễn Hữu Lợi", "className": "12A8", "dob": "21/08/2009", "role": "student", "active": true},
+      {"username": "2406888721", "password": "123456", "name": "Lê Hữu Luận", "className": "12A8", "dob": "18/06/2009", "role": "student", "active": true},
+      {"username": "2406888881", "password": "123456", "name": "Hồ Thị Trúc Ly", "className": "12A8", "dob": "14/08/2009", "role": "student", "active": true},
+      {"username": "2406888801", "password": "123456", "name": "Võ Thị Trà My", "className": "12A8", "dob": "09/03/2009", "role": "student", "active": true},
+      {"username": "2406889521", "password": "123456", "name": "Trần Thị Như Mỹ", "className": "12A8", "dob": "11/11/2009", "role": "student", "active": true},
+      {"username": "2406889281", "password": "123456", "name": "Lê Bảo Nam", "className": "12A8", "dob": "13/10/2009", "role": "student", "active": true},
+      {"username": "2406889361", "password": "123456", "name": "Nguyễn Đức Nam", "className": "12A8", "dob": "06/09/2009", "role": "student", "active": true},
+      {"username": "2406888901", "password": "123456", "name": "Nguyễn Thị Bích Ngân", "className": "12A8", "dob": "15/04/2009", "role": "student", "active": true},
+      {"username": "2406889061", "password": "123456", "name": "Nguyễn Văn Nghĩa", "className": "12A8", "dob": "09/03/2009", "role": "student", "active": true},
+      {"username": "2406889341", "password": "123456", "name": "Ngô Thị Mộng Ngọc", "className": "12A8", "dob": "10/01/2009", "role": "student", "active": true},
+      {"username": "2406889241", "password": "123456", "name": "Nguyễn Phong Nhật", "className": "12A8", "dob": "12/01/2009", "role": "student", "active": true},
+      {"username": "2406889301", "password": "123456", "name": "Lê Thị Hồng Nhung", "className": "12A8", "dob": "06/06/2009", "role": "student", "active": true},
+      {"username": "2406889501", "password": "123456", "name": "Lê Thị Tuyết Nhung", "className": "12A8", "dob": "28/02/2009", "role": "student", "active": true},
+      {"username": "2406889181", "password": "123456", "name": "Lương Ngọc Tâm Như", "className": "12A8", "dob": "04/02/2009", "role": "student", "active": true},
+      {"username": "2406888821", "password": "123456", "name": "Ngô Quốc Nhựt", "className": "12A8", "dob": "05/03/2009", "role": "student", "active": true},
+      {"username": "2406888741", "password": "123456", "name": "Lê Phú Quý", "className": "12A8", "dob": "16/09/2009", "role": "student", "active": true},
+      {"username": "2406889141", "password": "123456", "name": "Nguyễn Thị Nhã Quyên", "className": "12A8", "dob": "15/02/2009", "role": "student", "active": true},
+      {"username": "2406889261", "password": "123456", "name": "Lê Minh Tấn", "className": "12A8", "dob": "11/01/2009", "role": "student", "active": true},
+      {"username": "2406888961", "password": "123456", "name": "Nguyễn Thanh Thái", "className": "12A8", "dob": "11/08/2009", "role": "student", "active": true},
+      {"username": "2406889221", "password": "123456", "name": "Lý Đặng Bảo Thi", "className": "12A8", "dob": "30/09/2009", "role": "student", "active": true},
+      {"username": "2406889021", "password": "123456", "name": "Nguyễn Văn Chí Thiện", "className": "12A8", "dob": "09/11/2009", "role": "student", "active": true},
+      {"username": "2406888641", "password": "123456", "name": "Nguyễn Thị Kim Thoa", "className": "12A8", "dob": "28/10/2009", "role": "student", "active": true},
+      {"username": "2406889541", "password": "123456", "name": "Trương Anh Thư", "className": "12A8", "dob": "04/02/2008", "role": "student", "active": true},
+      {"username": "2406888761", "password": "123456", "name": "Huỳnh Quốc Toàn", "className": "12A8", "dob": "13/11/2009", "role": "student", "active": true},
+      {"username": "2406889101", "password": "123456", "name": "Nguyễn Thị Thùy Trang", "className": "12A8", "dob": "31/07/2009", "role": "student", "active": true},
+      {"username": "2406888601", "password": "123456", "name": "Châu Thị Quế Trân", "className": "12A8", "dob": "20/01/2009", "role": "student", "active": true},
+      {"username": "2406889161", "password": "123456", "name": "Phan Thị Mỹ Trinh", "className": "12A8", "dob": "20/04/2009", "role": "student", "active": true},
+      {"username": "2406889321", "password": "123456", "name": "Nguyễn Thị Trúc", "className": "12A8", "dob": "10/11/2009", "role": "student", "active": true},
+      {"username": "2406888981", "password": "123456", "name": "Nguyễn Nhật Trường", "className": "12A8", "dob": "10/02/2009", "role": "student", "active": true},
+      {"username": "2406889401", "password": "123456", "name": "Đoàn Ngọc Tuyền", "className": "12A8", "dob": "05/01/2009", "role": "student", "active": true},
+      {"username": "2406889421", "password": "123456", "name": "Đỗ Mộng Tuyền", "className": "12A8", "dob": "11/09/2009", "role": "student", "active": true},
+      {"username": "2406888781", "password": "123456", "name": "Lê Thanh Tứ", "className": "12A8", "dob": "01/01/2009", "role": "student", "active": true},
+      {"username": "2406888841", "password": "123456", "name": "Nguyễn Thị Bảo Uyên", "className": "12A8", "dob": "30/11/2009", "role": "student", "active": true},
+      {"username": "2406889121", "password": "123456", "name": "Nguyễn Thị Tường Vi", "className": "12A8", "dob": "13/12/2009", "role": "student", "active": true},
+      {"username": "2406888701", "password": "123456", "name": "Trần Thị Ái Vy", "className": "12A8", "dob": "16/06/2009", "role": "student", "active": true},
+      {"username": "2406888861", "password": "123456", "name": "Lê Thị Như Ý", "className": "12A8", "dob": "20/06/2009", "role": "student", "active": true}
     ];
 
     const DEFAULT_RESULTS = [
@@ -860,7 +898,7 @@
 
     const state = {
       bank: lsGet(STORAGE_KEYS.bank, INITIAL_BANK),
-      users: lsGet(STORAGE_KEYS.users, DEFAULT_USERS),
+      users: (() => { const saved = lsGet(STORAGE_KEYS.users, DEFAULT_USERS); const ids = new Set(saved.map(u => u.username)); const missing = DEFAULT_USERS.filter(u => !ids.has(u.username)); const merged = missing.length ? [...saved, ...missing] : saved; if (missing.length) lsSet(STORAGE_KEYS.users, merged); return merged; })(),
       results: lsGet(STORAGE_KEYS.results, DEFAULT_RESULTS),
       comments: lsGet(STORAGE_KEYS.comments, DEFAULT_COMMENTS),
       liveSessions: lsGet(STORAGE_KEYS.liveSessions, []),
@@ -1522,7 +1560,7 @@
     function renderAdminAnalytics() {
       const clsSel = document.getElementById('adm-filter-class');
       const curCls = clsSel.value || 'all';
-      const classes = [...new Set(state.results.map(r => r.className))];
+      const classes = [...new Set([...state.results.map(r => r.className), ...state.users.filter(u => u.role !== 'admin').map(u => u.className)])];
       clsSel.innerHTML = '<option value="all">Tất cả các lớp</option>' + classes.map(c => `<option value="${c}" ${c===curCls?'selected':''}>${c}</option>`).join('');
 
       const modSel = document.getElementById('adm-filter-module');
